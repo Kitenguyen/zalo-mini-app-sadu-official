@@ -124,12 +124,14 @@ export function useCheckout() {
       await createOrder({
         amount: totalAmount,
         desc: "Thanh toán đơn hàng",
-        item: cart.map((item) => ({
+        item: cart.map(
+          (item) => ({
           id: item.product.id,
           name: item.product.name,
           price: item.product.price,
           quantity: item.quantity,
-        })),
+      })
+      )
       });
       setCart([]);
       refreshNewOrders();

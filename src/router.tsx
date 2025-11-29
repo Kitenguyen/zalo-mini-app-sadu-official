@@ -8,11 +8,16 @@ import ProfilePage from "@/pages/profile";
 import SearchPage from "@/pages/search";
 import { createBrowserRouter } from "react-router-dom";
 import { getBasePath } from "@/utils/zma";
-import OrdersPage from "./pages/orders";
+import OrdersPage from "@/pages/orders";
 import ShippingAddressPage from "./pages/cart/shipping-address";
 import StationsPage from "./pages/cart/stations";
 import OrderDetailPage from "./pages/orders/detail";
 import ProfileEditorPage from "./pages/profile/editor";
+import ResultPage from "./pages/result";
+import FlashSaleProducts from "./pages/home/flash-sale-section";
+import VoucherPage from "./pages/voucher";
+import AllProducts from "./pages/home/all-product";
+import AboutPage from "./pages/about";
 
 const router = createBrowserRouter(
   [
@@ -72,7 +77,7 @@ const router = createBrowserRouter(
           path: "/stations",
           element: <StationsPage />,
           handle: {
-            title: "Điểm nhận hàng",
+            title: "Thông tin cửa hàng",
             noFooter: true,
           },
         },
@@ -116,6 +121,41 @@ const router = createBrowserRouter(
             search: true,
             title: "Tìm kiếm",
             noFooter: true,
+          },
+        },
+        {
+          path: "/category/1",
+          element: <FlashSaleProducts />,
+          handle: {
+            title : "Sản phẩm khuyến mãi"
+          },
+        },
+        {
+          path: "/category/2",
+          element: <AllProducts />,
+          handle: {
+            title : "Tất cả sản phẩm"
+          },
+        },
+        {
+          path: "/voucher",
+          element: <VoucherPage />,
+          handle: {
+            title : "Mã giảm giá"
+          },
+        },
+        {
+          path: "/intro",
+          element: <AboutPage />,
+          handle: {
+            title : "Giới thiệu về chúng tôi"
+          },
+        },
+        {
+          path: "/result",
+          element: <ResultPage />,
+          handle: {
+            title: "Hoàn thành đơn hàng"
           },
         },
       ],

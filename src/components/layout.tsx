@@ -19,8 +19,9 @@ export default function Layout() {
       <Footer />
       <Toaster
         containerClassName="toast-container"
+        position="top-center"
         containerStyle={{
-          top: "calc(50% - 24px)",
+          top: "calc(15% - 24px)",
         }}
       />
       <FloatingCartPreview />

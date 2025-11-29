@@ -12,6 +12,8 @@ import "zmp-ui/zaui.css";
 import "@/css/tailwind.scss";
 // Your stylesheet
 import "@/css/app.scss";
+import 'zmp-ui/icon';
+import 'zmp-ui/icon';
 
 // Expose app configuration
 import appConfig from "../app-config.json";

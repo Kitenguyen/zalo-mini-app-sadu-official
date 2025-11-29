@@ -30,6 +30,20 @@ export default function Category() {
           </div>
         </TransitionLink>
       ))}
+      {/* <TransitionLink
+          key={0}
+          className="flex flex-col items-center space-y-1 flex-none overflow-hidden cursor-pointer mx-auto"
+          to={`/category/sale`}
+        >
+          <img
+            src={"https://drive.google.com/uc?export=view&id=1Z41o7o_YBG9zCGSOLNdIWdsxLsU38kNM"}
+            className="w-12 h-12 object-cover rounded-full bg-skeleton"
+            alt="SALE"
+          />
+          <div className="text-center text-3xs w-full line-clamp-2 text-subtitle">
+            SALE
+          </div>
+        </TransitionLink> */}
     </div>
   );
 }

@@ -30,7 +30,8 @@
     "react-dom": "^18.3.1",
     "react-hot-toast": "^2.4.1",
     "resize-observer-polyfill": "^1.5.1",
-    "zmp-sdk": "^2.41.0",
+    "swiper": "^12.0.3",
+    "zmp-sdk": "^2.49.4",
     "zmp-ui": "^1.11.6"
   },
   "devDependencies": {

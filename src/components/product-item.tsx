@@ -8,10 +8,6 @@ import QuantityInput from "./quantity-input";
 
 export interface ProductItemProps {
   product: Product;
-  /**
-   * Whether to replace the current page when user clicks on this product item. Default behavior is to push a new page to the history stack.
-   * This prop should be used when navigating to a new product detail from a current product detail page (related products, etc.)
-   */
   replace?: boolean;
 }
 
@@ -21,7 +17,7 @@ export default function ProductItem(props: ProductItemProps) {
 
   return (
     <div
-      className="flex flex-col cursor-pointer group bg-section rounded-xl shadow-[0_10px_24px_#0D0D0D17]"
+      className="flex flex-col cursor-pointer h-auto group bg-section rounded-xl shadow-[0_10px_24px_#0D0D0D17]"
       onClick={() => setSelected(true)}
     >
       <TransitionLink
@@ -31,12 +27,16 @@ export default function ProductItem(props: ProductItemProps) {
       >
         {({ isTransitioning }) => (
           <>
+            {/* ⚠️ ĐIỀU CHỈNH STYLE CỦA ẢNH */}
             <img
               src={props.product.image}
-              className="w-full aspect-square object-cover rounded-lg"
+              // Sử dụng 'aspect-square' để giữ ảnh vuông
+              // 'object-cover' để ảnh lấp đầy khung mà không bị méo (cắt nếu cần)
+              // 'w-full' để ảnh chiếm hết chiều rộng của container
+              className="w-full aspect-square object-contain object-center rounded-lg"
               style={{
                 viewTransitionName:
-                  isTransitioning && selected // only animate the "clicked" product item in related products list
+                  isTransitioning && selected
                     ? `product-image-${props.product.id}`
                     : undefined,
               }}
@@ -48,25 +48,38 @@ export default function ProductItem(props: ProductItemProps) {
                   {props.product.name}
                 </div>
               </div>
-              <div className="mt-0.5 text-sm font-bold text-primary truncate">
-                {formatPrice(props.product.price)}
-              </div>
-              {props.product.originalPrice && (
-                <div className="text-3xs space-x-0.5 truncate">
-                  <span className="text-subtitle line-through">
-                    {formatPrice(props.product.originalPrice)}
-                  </span>
-                  <span className="text-danger">
-                    -
-                    {100 -
-                      Math.round(
-                        (props.product.price * 100) /
-                          props.product.originalPrice
-                      )}
-                    %
-                  </span>
+
+              {props.product.price == 0 ? (
+                <div>
+                  <div className="mt-0.5 text-sm font-bold text-red-600 truncate">
+                    {formatPrice(props.product.originalPrice!)}
+                  </div>
                 </div>
-              )}
+              ) : (<div>
+                <div className="mt-0.5 text-sm font-bold text-red-600 truncate">
+                  {formatPrice(props.product.price)}
+                </div>
+
+                {props.product.originalPrice &&
+                  props.product.originalPrice > props.product.price &&
+                  props.product.originalPrice > 0 && (
+                    <div className="text-3xs space-x-0.5 truncate">
+                      <span className="text-subtitle line-through">
+                        {formatPrice(props.product.originalPrice)}
+                      </span>
+                      <span className="text-danger">
+                        -
+                        {100 -
+                          Math.round(
+                            (props.product.price * 100) /
+                            props.product.originalPrice
+                          )}
+                        %
+                      </span>
+                    </div>
+                  )}
+              </div>
+            )}
             </div>
           </>
         )}

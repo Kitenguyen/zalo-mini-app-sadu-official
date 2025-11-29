@@ -25,6 +25,20 @@ export default function CategoryListPage() {
           </div>
         </TransitionLink>
       ))}
+      {/* <TransitionLink
+                key={0}
+                className="flex flex-col items-center space-y-1 flex-none overflow-hidden cursor-pointer mx-auto"
+                to={`/category/sale`}
+              >
+                <img
+                  // src={category.image}
+                  className="w-12 h-12 object-cover rounded-full bg-skeleton"
+                  alt="SALE 2"
+                />
+                <div className="text-center text-3xs w-full line-clamp-2 text-subtitle">
+                  SALE 2
+                </div>
+              </TransitionLink> */}
     </div>
   );
 }

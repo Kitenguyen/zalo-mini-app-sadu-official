@@ -12,7 +12,7 @@ function OrderSummary(props: { order: Order; full?: boolean }) {
       title={
         <div className="w-full flex justify-between items-center space-x-2 font-normal">
           <span className="text-xs truncate">
-            Thời gian nhận: Từ 16h, 20/1/2025
+            {/* Thời gian nhận: Từ 16h, 20/1/2025 */}
           </span>
           <span
             className={`text-xs ${

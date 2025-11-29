@@ -12,11 +12,11 @@ export default function CartList() {
     <Section
       title={
         <div className="flex items-center space-x-2">
-          <Icon icon="zi-calendar" />
+          {/* <Icon icon="zi-calendar" />
           <div>
             <span className="font-normal text-sm">Thời gian nhận:</span>{" "}
             <span className="font-medium text-sm">Từ 16h, 20/1/2025</span>
-          </div>
+          </div> */}
         </div>
       }
       className="flex-1 overflow-y-auto rounded-lg"

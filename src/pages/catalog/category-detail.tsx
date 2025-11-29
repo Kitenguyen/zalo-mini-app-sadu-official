@@ -10,12 +10,17 @@ import { useParams } from "react-router-dom";
 
 function ProductList() {
   const { id } = useParams();
-  const products = useAtomValue(productsByCategoryState(id));
+  // SỬA Ở ĐÂY: Dùng toán tử nullish coalescing (??)
+  // Nếu 'id' là undefined, gán nó bằng chuỗi rỗng ""
+  const categoryId = id ?? "";
+  console.log("id của danh mục "+categoryId);
+  const products = useAtomValue(productsByCategoryState(categoryId));
 
   if (!products.length) {
+    // console.log("id của danh mục không tồn tại ");
     return <EmptyCategory />;
   }
-
+  // console.log("sản phẩm theo của danh mục "+products);
   return <ProductGrid products={products} className="pt-4" />;
 }
 

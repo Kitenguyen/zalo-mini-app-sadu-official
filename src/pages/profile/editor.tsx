@@ -11,6 +11,9 @@ function ProfileEditorPage() {
   const setUserInfoKey = useSetAtom(userInfoKeyState);
   const refreshUserInfo = () => setUserInfoKey((key) => key + 1);
 
+  // console.log("thông tin người dùng: ",userInfo);
+
+  
   return (
     <form
       className="h-full flex flex-col justify-between"

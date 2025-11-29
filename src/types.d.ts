@@ -13,6 +13,7 @@ export interface Product {
   price: number;
   originalPrice?: number;
   image: string;
+  images?:tring[];
   category: Category;
   detail?: string;
   sizes?: Size[];

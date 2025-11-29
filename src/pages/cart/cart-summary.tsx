@@ -1,11 +1,16 @@
+
 import { useAtomValue } from "jotai";
-import { cartTotalState } from "@/state";
+import { cartTotalState, shippingAddressState } from "@/state";
 import { formatPrice } from "@/utils/format";
 import Section from "@/components/section";
 import HorizontalDivider from "@/components/horizontal-divider";
 
 export default function CartSummary() {
-  const { totalAmount } = useAtomValue(cartTotalState);
+  // 1. FIX DESTRUCTURING: Lấy tất cả các trường cần thiết trong một lần gọi
+  const { subtotal, shippingFee, totalAmount } = useAtomValue(cartTotalState);
+  
+  // Logic kiểm tra phí ship
+  const isFreeShipping = shippingFee === 0;
 
   return (
     <Section title="Thanh toán" className="rounded-lg">
@@ -14,18 +19,26 @@ export default function CartSummary() {
           <tbody>
             <tr>
               <th>Tạm tính</th>
-              <td>{formatPrice(totalAmount)}</td>
+              {/* 2. FIX: Hiển thị Subtotal (tổng tiền hàng) */}
+              <td>{formatPrice(subtotal)}</td> 
             </tr>
             <tr>
               <th>Phí vận chuyển</th>
-              <td>0 VND</td>
+              {/* 3. FIX LOGIC: Hiển thị "Miễn phí" nếu fee=0, ngược lại hiển thị số tiền phí */}
+              <td>
+                {isFreeShipping 
+                  ? "Miễn phí" // Hiển thị "Miễn phí" khi shippingFee = 0
+                  : formatPrice(shippingFee) // Hiển thị 30.000 VNĐ
+                }
+              </td>
             </tr>
           </tbody>
         </table>
         <HorizontalDivider />
         <div className="flex justify-between font-medium text-sm">
           <div>Tổng thanh toán</div>
-          <div>{formatPrice(totalAmount)}</div>
+          {/* Tổng cuối cùng (subtotal + ship) */}
+          <div>{formatPrice(totalAmount)}</div> 
         </div>
       </div>
     </Section>

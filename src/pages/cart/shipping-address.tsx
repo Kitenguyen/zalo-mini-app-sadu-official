@@ -1,5 +1,5 @@
-import { shippingAddressState } from "@/state";
-import { useAtom } from "jotai";
+import { shippingAddressState, userInfoState } from "@/state";
+import { useAtom, useAtomValue } from "jotai";
 import { useResetAtom } from "jotai/utils";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -7,8 +7,11 @@ import { Button, Icon, Input } from "zmp-ui";
 
 function ShippingAddressPage() {
   const [address, setAddress] = useAtom(shippingAddressState);
+  const userInfo = useAtomValue(userInfoState);
   const resetAddress = useResetAtom(shippingAddressState);
   const navigate = useNavigate();
+
+  // console.log("dịa cỉ cũ : ",address)
 
   return (
     <form
@@ -57,13 +60,15 @@ function ShippingAddressPage() {
             name="name"
             label="Tên người nhận"
             placeholder="Nhập tên người nhận"
+            required
             defaultValue={address?.name}
           />
           <Input
             name="phone"
             label="Số điện thoại"
             placeholder="0912345678"
-            defaultValue={address?.phone}
+            defaultValue={address?.phone || userInfo?.phone || ""}
+            required
           />
         </div>
         <Button
